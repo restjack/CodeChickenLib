@@ -3,6 +3,7 @@ package codechicken.lib;
 import codechicken.lib.config.ConfigCategory;
 import codechicken.lib.config.ConfigFile;
 import codechicken.lib.config.ConfigSyncManager;
+import codechicken.lib.fluid.FluidUtils;
 import codechicken.lib.internal.CCLNetwork;
 import codechicken.lib.internal.ClientInit;
 import codechicken.lib.internal.DataGenerators;
@@ -13,6 +14,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
 
 import java.nio.file.Paths;
 
@@ -42,6 +44,7 @@ public class CodeChickenLib {
         }
 
         ConfigSyncManager.init(modBus);
+        NeoForge.EVENT_BUS.addListener(FluidUtils::onComponentsBound);
 
         CCLCommands.init();
         CCLNetwork.init(modBus, container);
